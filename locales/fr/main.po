@@ -105,7 +105,7 @@ msgid "ok"
 msgstr "ok"
 
 msgid "Show navigation links between posts in the same series"
-msgstr "Afficher les liens de navigation entre les billets d'une même série"
+msgstr "Afficher les liens de navigation entre les billets des mêmes séries"
 
 msgid "Series list format:"
 msgstr "Format de la liste des séries :"
