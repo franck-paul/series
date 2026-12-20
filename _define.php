@@ -19,9 +19,9 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
         'Series',
         'Series of posts',
         'Franck Paul',
-        '12.0',
+        '12.1',
         [
-            'date'     => '2026-11-08T10:21:12+0100',
+            'date'     => '2026-12-20T11:51:36+0100',
             'requires' => [
                 ['core', '2.40'],
                 ['TemplateHelper'],
