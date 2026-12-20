@@ -45,7 +45,12 @@ L10n::$locales['No series for selected entries'] = 'Aucune série pour les bille
 L10n::$locales['Remove selected series from this selection'] = 'Supprimer les séries sélectionnées de cette sélection';
 L10n::$locales['Following series have been found in selected entries:'] = 'Les séries suivantes ont été trouvées pour les billets sélectionnés :';
 L10n::$locales['ok'] = 'ok';
+L10n::$locales['Show navigation links between posts in the same series'] = 'Afficher les liens de navigation entre les billets des mêmes séries';
 L10n::$locales['Series list format:'] = 'Format de la liste des séries :';
+L10n::$locales['Serie: %s'] = 'Série : %s';
+L10n::$locales['Previous:'] = 'Précédent :';
+L10n::$locales['Next:'] = 'Suivant :';
+L10n::$locales['Series navigation'] = 'Navigation dans les séries';
 L10n::$locales['series'] = 'séries';
 L10n::$locales['<strong>%d</strong> entry'] = [
 	'<strong>%d</strong> entrée',

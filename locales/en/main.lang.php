@@ -43,7 +43,12 @@ L10n::$locales['No series for selected entries'] = '';
 L10n::$locales['Remove selected series from this selection'] = '';
 L10n::$locales['Following series have been found in selected entries:'] = '';
 L10n::$locales['ok'] = '';
+L10n::$locales['Show navigation links between posts in the same series'] = '';
 L10n::$locales['Series list format:'] = '';
+L10n::$locales['Serie: %s'] = '';
+L10n::$locales['Previous:'] = '';
+L10n::$locales['Next:'] = '';
+L10n::$locales['Series navigation'] = '';
 L10n::$locales['series'] = '';
 L10n::$locales['<strong>%d</strong> entry'] = [
 	'',
