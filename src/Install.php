@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -46,6 +47,9 @@ class Install
                 true
             );
         }
+
+        $settings = My::settings();
+        $settings->put('series_nav', false, App::blogWorkspace()::NS_BOOL, 'Show navigation links between posts in the same serie', false, true);
 
         return true;
     }

@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -157,12 +158,12 @@ class ManagePosts
         $this_url = App::backend()->getPageURL() . '&amp;m=serie_posts&amp;serie=' . rawurlencode($serie);
 
         $head = My::cssLoad('style.css') .
-        App::backend()->page()->jsLoad('js/_posts_list.js') .
-        App::backend()->page()->jsJson('posts_series_msg', [
-            'confirm_serie_delete' => sprintf(__('Are you sure you want to remove serie: “%s”?'), Html::escapeHTML($serie)),
-        ]) .
-        My::jsLoad('posts.js') .
-        App::backend()->page()->jsConfirmClose('serie_rename');
+            App::backend()->page()->jsLoad('js/_posts_list.js') .
+            App::backend()->page()->jsJson('posts_series_msg', [
+                'confirm_serie_delete' => sprintf(__('Are you sure you want to remove serie: “%s”?'), Html::escapeHTML($serie)),
+            ]) .
+            My::jsLoad('posts.js') .
+            App::backend()->page()->jsConfirmClose('serie_rename');
 
         App::backend()->page()->openModule(My::name(), $head);
 
@@ -183,7 +184,7 @@ class ManagePosts
                     ->class('back')
                     ->text(__('Back to series list')),
             ])
-        ->render();
+            ->render();
 
         if (!App::error()->flag()) {
             if (App::backend()->posts instanceof MetaRecord && !App::backend()->posts->isEmpty()) {
@@ -203,7 +204,7 @@ class ManagePosts
                                     ...My::hiddenFields(),
                                 ]),
                         ])
-                    ->render();
+                        ->render();
                 }
 
                 echo (new Div())
@@ -227,13 +228,13 @@ class ManagePosts
                             ]),
                         (new Text(null, $delete)),
                     ])
-                ->render();
+                    ->render();
             }
 
             // Show posts
             echo (new Text('h4', __('List of entries in this serie')))
                 ->class('vertical-separator pretty-title')
-            ->render();
+                ->render();
 
             if (App::backend()->post_list instanceof ListingPosts && App::backend()->posts_actions_page instanceof BackendActions) {
                 /**
@@ -265,7 +266,7 @@ class ManagePosts
                                     ]),
                             ]),
                     ])
-                ->render();
+                    ->render();
 
                 $page        = is_numeric($page = App::backend()->page) ? (int) $page : 0;
                 $nb_per_page = is_numeric($nb_per_page = App::backend()->nb_per_page) ? (int) $nb_per_page : 0;

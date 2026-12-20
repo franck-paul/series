@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -201,6 +202,34 @@ class FrontendTemplate
                 $type,
             ],
             attr: $attr,
+        );
+    }
+
+    /**
+     * @param      array<string, mixed>|\ArrayObject<string, mixed>  $attr      The attribute
+     * @param      string                                            $content   The content
+     */
+    public static function SerieEntryNext(array|ArrayObject $attr, string $content): string
+    {
+        return Code::getPHPTemplateBlockCode(
+            FrontendTemplateCode::SerieEntryNext(...),
+            [],
+            $content,
+            $attr,
+        );
+    }
+
+    /**
+     * @param      array<string, mixed>|\ArrayObject<string, mixed>  $attr      The attribute
+     * @param      string                                            $content   The content
+     */
+    public static function SerieEntryPrevious(array|ArrayObject $attr, string $content): string
+    {
+        return Code::getPHPTemplateBlockCode(
+            FrontendTemplateCode::SerieEntryPrevious(...),
+            [],
+            $content,
+            $attr,
         );
     }
 }

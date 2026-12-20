@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -101,7 +102,8 @@ class FrontendWidgets
 
         $res .= '</ul>';
 
-        if (App::url()->getURLFor('series') !== ''
+        if (
+            App::url()->getURLFor('series') !== ''
             && !is_null($widgetsElement->get('allserieslinktitle'))
             && $widgetsElement->get('allserieslinktitle') !== ''
         ) {
@@ -131,7 +133,8 @@ class FrontendWidgets
         }
 
         $metas = unserialize($post_meta);
-        if (is_array($metas)
+        if (
+            is_array($metas)
             && isset($metas['serie'])
             && is_array($metas['serie'])
         ) {
@@ -140,12 +143,12 @@ class FrontendWidgets
              */
             $metas_serie = $metas['serie'];
             $sql         = 'SELECT * FROM ' .
-            App::db()->con()->prefix() . App::meta()::META_TABLE_NAME . ' as m,' .
-            App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME . ' as p ' .
-            ' WHERE m.post_id = p.post_id ' .
-            ' AND post_type = \'post\' ' .
-            ' AND post_status = ' . App::status()->post()::PUBLISHED . ' ' .
-            ' AND blog_id = \'' . App::blog()->id() . '\'' .
+                App::db()->con()->prefix() . App::meta()::META_TABLE_NAME . ' as m,' .
+                App::db()->con()->prefix() . App::blog()::POST_TABLE_NAME . ' as p ' .
+                ' WHERE m.post_id = p.post_id ' .
+                ' AND post_type = \'post\' ' .
+                ' AND post_status = ' . App::status()->post()::PUBLISHED . ' ' .
+                ' AND blog_id = \'' . App::blog()->id() . '\'' .
                 ' AND meta_type = \'serie\' AND ( ';
             foreach ($metas_serie as $key => $meta) {
                 $sql .= " meta_id = '" . $meta . "' ";
@@ -211,7 +214,7 @@ class FrontendWidgets
 
                     if ((bool) $widgetsElement->get('serietitle')) {
                         $list .= '<h3><a href="' . App::blog()->url() . App::url()->getURLFor('serie', rawurlencode($meta_id)) . '">' .
-                        $meta_id . '</a></h3>' . "\n";
+                            $meta_id . '</a></h3>' . "\n";
                     }
 
                     $serie  = $meta_id;

@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -96,14 +97,13 @@ class BackendBehaviors
         if ($item_type === 'series') {
             $series_combo = self::adminSimpleMenuGetCombo();
 
-            return
-            (new Para())
+            return (new Para())
                 ->items([
                     (new Select($id))
                         ->label(new Label(__('Select serie (if necessary):')))
                         ->items($series_combo),
                 ])
-            ->render();
+                ->render();
         }
 
         return '';
@@ -153,16 +153,16 @@ class BackendBehaviors
                     ->for('post_series')
                     ->class('s-series'),
             ])
-        ->render() .
+            ->render() .
             (new Div('series-edit'))
-                ->class('p s-series')
-                ->items([
-                    (new Textarea('post_series', $value))
-                        ->cols(20)
-                        ->rows(3)
-                        ->class('maximal'),
-                ])
-        ->render();
+            ->class('p s-series')
+            ->items([
+                (new Textarea('post_series', $value))
+                    ->cols(20)
+                    ->rows(3)
+                    ->class('maximal'),
+            ])
+            ->render();
 
         return '';
     }
@@ -281,11 +281,11 @@ class BackendBehaviors
                     ]
                 ),
                 App::backend()->page()->jsLoad('js/jquery/jquery.autocomplete.js') .
-                App::backend()->page()->jsMetaEditor() .
-                App::backend()->page()->jsJson('editor_series_options', $editor_series_options) .
-                App::backend()->page()->jsLoad('js/jquery/jquery.autocomplete.js') .
-                My::jsLoad('posts_actions.js') .
-                My::cssLoad('style.css')
+                    App::backend()->page()->jsMetaEditor() .
+                    App::backend()->page()->jsJson('editor_series_options', $editor_series_options) .
+                    App::backend()->page()->jsLoad('js/jquery/jquery.autocomplete.js') .
+                    My::jsLoad('posts_actions.js') .
+                    My::cssLoad('style.css')
             );
 
             echo (new Form('frm_new_series'))
@@ -308,7 +308,7 @@ class BackendBehaviors
                             (new Submit(['save_series'], __('Save'))),
                         ]),
                 ])
-            ->render();
+                ->render();
 
             $actionsPosts->endPage();
         }
@@ -392,7 +392,7 @@ class BackendBehaviors
                 $label  = sprintf($posts_count === $number ? '<strong>%s</strong>' : '%s', Html::escapeHTML($name));
                 $list[] = (new Para())
                     ->items([
-                        (new Checkbox(['meta_id[]','meta_id-' . ++$i]))
+                        (new Checkbox(['meta_id[]', 'meta_id-' . ++$i]))
                             ->value(Html::escapeHTML($name))
                             ->label(new Label($label, Label::INSIDE_TEXT_AFTER)),
                     ]);
@@ -419,7 +419,7 @@ class BackendBehaviors
                             (new Submit(['rem_series'], __('ok'))),
                         ]),
                 ])
-            ->render();
+                ->render();
 
             $actionsPosts->endPage();
         }
@@ -443,10 +443,10 @@ class BackendBehaviors
         ];
 
         return
-        App::backend()->page()->jsJson('editor_series_options', $editor_series_options) .
-        App::backend()->page()->jsLoad('js/jquery/jquery.autocomplete.js') .
-        My::jsLoad('post.js') .
-        My::cssLoad('style.css');
+            App::backend()->page()->jsJson('editor_series_options', $editor_series_options) .
+            App::backend()->page()->jsLoad('js/jquery/jquery.autocomplete.js') .
+            My::jsLoad('post.js') .
+            My::cssLoad('style.css');
     }
 
     public static function adminPostEditor(string $editor = '', string $context = ''): string
@@ -459,22 +459,22 @@ class BackendBehaviors
 
         if ($editor === 'dcLegacyEditor') {
             return
-            App::backend()->page()->jsJson('legacy_editor_series', [
-                'serie' => [
-                    'title'     => __('Serie'),
-                    'url'       => $serie_url,
-                    'icon'      => urldecode(App::backend()->page()->getPF(My::id() . '/icon.svg')),
-                    'icon_dark' => urldecode(App::backend()->page()->getPF(My::id() . '/icon-dark.svg')),
-                ],
-            ]) .
-            My::jsLoad('legacy-post.js');
+                App::backend()->page()->jsJson('legacy_editor_series', [
+                    'serie' => [
+                        'title'     => __('Serie'),
+                        'url'       => $serie_url,
+                        'icon'      => urldecode(App::backend()->page()->getPF(My::id() . '/icon.svg')),
+                        'icon_dark' => urldecode(App::backend()->page()->getPF(My::id() . '/icon-dark.svg')),
+                    ],
+                ]) .
+                My::jsLoad('legacy-post.js');
         }
 
         return
-        App::backend()->page()->jsJson('ck_editor_series', [
-            'serie_title' => __('Serie'),
-            'serie_url'   => $serie_url,
-        ]);
+            App::backend()->page()->jsJson('ck_editor_series', [
+                'serie_title' => __('Serie'),
+                'serie_url'   => $serie_url,
+            ]);
     }
 
     /**
@@ -496,6 +496,33 @@ class BackendBehaviors
         return '';
     }
 
+    public static function adminBlogPreferencesForm(): string
+    {
+        $settings = My::settings();
+
+        echo (new Fieldset('series_params'))
+            ->legend((new Legend(__('Series'))))
+            ->fields([
+                (new Para())
+                    ->items([
+                        (new Checkbox('series_nav', $settings->getBool('series_nav')))
+                            ->value(1)
+                            ->label((new Label(__('Show navigation links between posts in the same series'), Label::INSIDE_TEXT_AFTER))),
+                    ]),
+            ])
+            ->render();
+
+        return '';
+    }
+
+    public static function adminBeforeBlogSettingsUpdate(): string
+    {
+        $settings = My::settings();
+        $settings->put('series_nav', !empty($_POST['series_nav']), App::blogWorkspace()::NS_BOOL);
+
+        return '';
+    }
+
     public static function adminPreferencesForm(): string
     {
         $combo                 = [];
@@ -504,8 +531,7 @@ class BackendBehaviors
 
         $type = App::auth()->prefs()->get('interface')->getStr('serie_list_format');
 
-        echo
-        (new Fieldset('series_prefs'))
+        echo (new Fieldset('series_prefs'))
             ->legend((new Legend(__('Series'))))
             ->fields([
                 (new Para())
@@ -516,7 +542,7 @@ class BackendBehaviors
                             ->items($combo),
                     ]),
             ])
-        ->render();
+            ->render();
 
         return '';
     }
@@ -532,8 +558,7 @@ class BackendBehaviors
 
             $type = App::userPreferences()->createFromUser($user_id)->get('interface')->getStr('serie_list_format');
 
-            echo
-            (new Fieldset('series_prefs'))
+            echo (new Fieldset('series_prefs'))
                 ->legend((new Legend(__('Series'))))
                 ->fields([
                     (new Para())
@@ -544,7 +569,7 @@ class BackendBehaviors
                                 ->items($combo),
                         ]),
                 ])
-            ->render();
+                ->render();
         }
 
         return '';

@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0
  */
+
 declare(strict_types=1);
 
 if (isset($this) && is_object($this) && method_exists($this, 'registerModule') && isset($this->id) && is_string($this->id)) {
@@ -30,6 +31,7 @@ if (isset($this) && is_object($this) && method_exists($this, 'registerModule') &
             'type'        => 'plugin',
             'settings'    => [
                 'pref' => '#user-options.series_prefs',
+                'blog' => '#params.series_params',
             ],
 
             'details'    => 'https://open-time.net/?q=series',

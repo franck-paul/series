@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Dotclear 2 series module\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-03-11 16:13+0100\n"
+"POT-Creation-Date: 2026-12-20 11:45+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,59 +18,60 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 
 #: ../git-plugins/series/__html_tpl_dummy.php:12
-#: ../git-plugins/series/src/BackendBehaviors.php:466
-#: ../git-plugins/series/src/BackendBehaviors.php:477
-#: ../git-plugins/series/src/FrontendUrl.php:109
-#: ../git-plugins/series/src/ManagePosts.php:173
+#: ../git-plugins/series/src/BackendBehaviors.php:464
+#: ../git-plugins/series/src/BackendBehaviors.php:475
+#: ../git-plugins/series/src/FrontendUrl.php:110
+#: ../git-plugins/series/src/ManagePosts.php:174
 msgid "Serie"
 msgstr ""
 
 #: ../git-plugins/series/__html_tpl_dummy.php:13
-#: ../git-plugins/series/src/Backend.php:29
-#: ../git-plugins/series/src/BackendBehaviors.php:44
-#: ../git-plugins/series/src/BackendBehaviors.php:84
+#: ../git-plugins/series/src/Backend.php:30
+#: ../git-plugins/series/src/BackendBehaviors.php:47
+#: ../git-plugins/series/src/BackendBehaviors.php:89
 #: ../git-plugins/series/src/BackendBehaviors.php:199
 #: ../git-plugins/series/src/BackendBehaviors.php:208
-#: ../git-plugins/series/src/BackendBehaviors.php:513
-#: ../git-plugins/series/src/BackendBehaviors.php:540
-#: ../git-plugins/series/src/ManagePosts.php:172
-#: ../git-plugins/series/src/Widgets.php:32
-#: ../git-plugins/series/src/Widgets.php:33
+#: ../git-plugins/series/src/BackendBehaviors.php:504
+#: ../git-plugins/series/src/BackendBehaviors.php:535
+#: ../git-plugins/series/src/BackendBehaviors.php:562
+#: ../git-plugins/series/src/ManagePosts.php:173
+#: ../git-plugins/series/src/Widgets.php:39
+#: ../git-plugins/series/src/Widgets.php:40
 msgid "Series"
 msgstr ""
 
 #: ../git-plugins/series/__html_tpl_dummy.php:14
-#: ../git-plugins/series/src/Frontend.php:28
+#: ../git-plugins/series/src/Frontend.php:29
 msgid "This serie's comments Atom feed"
 msgstr ""
 
 #: ../git-plugins/series/__html_tpl_dummy.php:15
-#: ../git-plugins/series/src/Frontend.php:29
+#: ../git-plugins/series/src/Frontend.php:30
 msgid "This serie's entries Atom feed"
 msgstr ""
 
-#: ../git-plugins/series/src/Backend.php:30
+#: ../git-plugins/series/src/Backend.php:31
 msgid "Series of posts"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:66
-#: ../git-plugins/series/src/BackendBehaviors.php:119
-#: ../git-plugins/series/src/FrontendBehaviors.php:28
-#: ../git-plugins/series/src/FrontendBehaviors.php:37
-#: ../git-plugins/series/src/Widgets.php:57
+#: ../git-plugins/series/src/BackendBehaviors.php:69
+#: ../git-plugins/series/src/BackendBehaviors.php:120
+#: ../git-plugins/series/src/FrontendBehaviors.php:122
+#: ../git-plugins/series/src/FrontendBehaviors.php:131
+#: ../git-plugins/series/src/Widgets.php:64
 msgid "All series"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:99
+#: ../git-plugins/series/src/BackendBehaviors.php:103
 msgid "Select serie (if necessary):"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:124
+#: ../git-plugins/series/src/BackendBehaviors.php:126
 #, php-format
 msgid "Recent posts for %s serie"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:150
+#: ../git-plugins/series/src/BackendBehaviors.php:152
 msgid "Series:"
 msgstr ""
 
@@ -88,76 +89,97 @@ msgid_plural "Series have been successfully added to selected entries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:269
-#: ../git-plugins/series/src/BackendBehaviors.php:440
+#: ../git-plugins/series/src/BackendBehaviors.php:268
+#: ../git-plugins/series/src/BackendBehaviors.php:438
 msgid "Are you sure you want to remove this serie?"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:270
-#: ../git-plugins/series/src/BackendBehaviors.php:441
+#: ../git-plugins/series/src/BackendBehaviors.php:269
+#: ../git-plugins/series/src/BackendBehaviors.php:439
 msgid "Add a serie to this entry"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:272
-#: ../git-plugins/series/src/BackendBehaviors.php:443
+#: ../git-plugins/series/src/BackendBehaviors.php:271
+#: ../git-plugins/series/src/BackendBehaviors.php:441
 msgid "all series"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:273
-#: ../git-plugins/series/src/BackendBehaviors.php:444
+#: ../git-plugins/series/src/BackendBehaviors.php:272
+#: ../git-plugins/series/src/BackendBehaviors.php:442
 msgid "Enter series separated by comma"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:280
-#: ../git-plugins/series/src/BackendBehaviors.php:383
+#: ../git-plugins/series/src/BackendBehaviors.php:279
+#: ../git-plugins/series/src/BackendBehaviors.php:382
 msgid "Entries"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:281
+#: ../git-plugins/series/src/BackendBehaviors.php:280
 msgid "Add series to this selection"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:300
+#: ../git-plugins/series/src/BackendBehaviors.php:299
 msgid "Series to add:"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:309
+#: ../git-plugins/series/src/BackendBehaviors.php:308
 msgid "Save"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:346
+#: ../git-plugins/series/src/BackendBehaviors.php:345
 msgid "Serie has been successfully removed from selected entries"
 msgid_plural "Series have been successfully removed from selected entries"
 msgstr[0] ""
 msgstr[1] ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:376
+#: ../git-plugins/series/src/BackendBehaviors.php:375
 msgid "No series for selected entries"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:384
+#: ../git-plugins/series/src/BackendBehaviors.php:383
 msgid "Remove selected series from this selection"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:411
+#: ../git-plugins/series/src/BackendBehaviors.php:410
 msgid "Following series have been found in selected entries:"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:420
-#: ../git-plugins/series/src/ManagePosts.php:259
+#: ../git-plugins/series/src/BackendBehaviors.php:419
+#: ../git-plugins/series/src/ManagePosts.php:260
 msgid "ok"
 msgstr ""
 
-#: ../git-plugins/series/src/BackendBehaviors.php:518
-#: ../git-plugins/series/src/BackendBehaviors.php:545
+#: ../git-plugins/series/src/BackendBehaviors.php:510
+msgid "Show navigation links between posts in the same series"
+msgstr ""
+
+#: ../git-plugins/series/src/BackendBehaviors.php:540
+#: ../git-plugins/series/src/BackendBehaviors.php:567
 msgid "Series list format:"
 msgstr ""
 
-#: ../git-plugins/series/src/Manage.php:86
+#: ../git-plugins/series/src/FrontendBehaviors.php:92
+#, php-format
+msgid "Serie: %s"
+msgstr ""
+
+#: ../git-plugins/series/src/FrontendBehaviors.php:97
+msgid "Previous:"
+msgstr ""
+
+#: ../git-plugins/series/src/FrontendBehaviors.php:103
+msgid "Next:"
+msgstr ""
+
+#: ../git-plugins/series/src/FrontendBehaviors.php:112
+msgid "Series navigation"
+msgstr ""
+
+#: ../git-plugins/series/src/Manage.php:87
 msgid "series"
 msgstr ""
 
-#: ../git-plugins/series/src/Manage.php:131
+#: ../git-plugins/series/src/Manage.php:132
 #, php-format
 msgid "<strong>%d</strong> entry"
 msgid_plural "<strong>%d</strong> entries"
@@ -168,116 +190,116 @@ msgstr[1] ""
 msgid "No series on this blog."
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:107
+#: ../git-plugins/series/src/ManagePosts.php:109
 #, php-format
 msgid "The serie “%1$s” has been successfully renamed to “%2$s”"
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:128
+#: ../git-plugins/series/src/ManagePosts.php:129
 #, php-format
 msgid "The serie “%s” has been successfully deleted"
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:162
+#: ../git-plugins/series/src/ManagePosts.php:163
 #, php-format
 msgid "Are you sure you want to remove serie: “%s”?"
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:184
+#: ../git-plugins/series/src/ManagePosts.php:185
 msgid "Back to series list"
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:201
+#: ../git-plugins/series/src/ManagePosts.php:202
 msgid "Delete this serie"
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:224
+#: ../git-plugins/series/src/ManagePosts.php:225
 msgid "OK"
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:234
+#: ../git-plugins/series/src/ManagePosts.php:235
 msgid "List of entries in this serie"
 msgstr ""
 
-#: ../git-plugins/series/src/ManagePosts.php:258
+#: ../git-plugins/series/src/ManagePosts.php:259
 msgid "Selected entries action:"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:32
+#: ../git-plugins/series/src/Widgets.php:39
 msgid "List of series"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:37
-#: ../git-plugins/series/src/Widgets.php:70
+#: ../git-plugins/series/src/Widgets.php:44
+#: ../git-plugins/series/src/Widgets.php:77
 msgid "Order series by:"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:41
+#: ../git-plugins/series/src/Widgets.php:48
 msgid "Serie name"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:49
-#: ../git-plugins/series/src/Widgets.php:101
+#: ../git-plugins/series/src/Widgets.php:56
+#: ../git-plugins/series/src/Widgets.php:108
 msgid "Sort:"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:53
-#: ../git-plugins/series/src/Widgets.php:74
-#: ../git-plugins/series/src/Widgets.php:105
+#: ../git-plugins/series/src/Widgets.php:60
+#: ../git-plugins/series/src/Widgets.php:81
+#: ../git-plugins/series/src/Widgets.php:112
 msgid "Ascending"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:54
-#: ../git-plugins/series/src/Widgets.php:75
-#: ../git-plugins/series/src/Widgets.php:106
+#: ../git-plugins/series/src/Widgets.php:61
+#: ../git-plugins/series/src/Widgets.php:82
+#: ../git-plugins/series/src/Widgets.php:113
 msgid "Descending"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:57
+#: ../git-plugins/series/src/Widgets.php:64
 msgid "Link to all series:"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:65
+#: ../git-plugins/series/src/Widgets.php:72
 msgid "Other posts of the same serie(s)"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:65
-#: ../git-plugins/series/src/Widgets.php:66
+#: ../git-plugins/series/src/Widgets.php:72
+#: ../git-plugins/series/src/Widgets.php:73
 msgid "Siblings"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:67
+#: ../git-plugins/series/src/Widgets.php:74
 msgid "Show titles of series"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:80
+#: ../git-plugins/series/src/Widgets.php:87
 msgid "Include current entry:"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:84
+#: ../git-plugins/series/src/Widgets.php:91
 msgid "Standard"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:85
+#: ../git-plugins/series/src/Widgets.php:92
 msgid "With link"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:86
+#: ../git-plugins/series/src/Widgets.php:93
 msgid "None"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:91
+#: ../git-plugins/series/src/Widgets.php:98
 msgid "Order entries by:"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:95
+#: ../git-plugins/series/src/Widgets.php:102
 msgid "Date"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:96
+#: ../git-plugins/series/src/Widgets.php:103
 msgid "Entry title"
 msgstr ""
 
-#: ../git-plugins/series/src/Widgets.php:109
+#: ../git-plugins/series/src/Widgets.php:116
 msgid "Collapse entry list"
 msgstr ""

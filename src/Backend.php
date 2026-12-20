@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -56,6 +57,9 @@ class Backend
             'adminUserForm'        => BackendBehaviors::adminUserForm(...),
             'adminAfterUserCreate' => BackendBehaviors::setSerieListFormatUser(...),
             'adminAfterUserUpdate' => BackendBehaviors::setSerieListFormatUser(...),
+
+            'adminBlogPreferencesFormV2'    => BackendBehaviors::adminBlogPreferencesForm(...),
+            'adminBeforeBlogSettingsUpdate' => BackendBehaviors::adminBeforeBlogSettingsUpdate(...),
 
             'adminPostEditor'      => BackendBehaviors::adminPostEditor(...),
             'ckeditorExtraPlugins' => BackendBehaviors::ckeditorExtraPlugins(...),

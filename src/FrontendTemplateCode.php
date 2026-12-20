@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -68,7 +69,7 @@ class FrontendTemplateCode
     ): void {
         if (App::frontend()->context()->meta instanceof \Dotclear\Database\MetaRecord && App::frontend()->context()->meta->isEnd()) : ?>
             $_content_HTML
-        <?php endif;
+            <?php endif;
     }
 
     /**
@@ -90,8 +91,8 @@ class FrontendTemplateCode
                     App::frontend()->context()->meta->sort($_sortby_, $_order_);
                 }
                 while (App::frontend()->context()->meta->fetch()) : ?>
-                $_content_HTML
-                <?php endwhile;
+                    $_content_HTML
+                    <?php endwhile;
                 App::frontend()->context()->meta = null;
             }
             unset($series_post_meta);
@@ -221,5 +222,85 @@ class FrontendTemplateCode
             $_tag_
         );
         unset($series_meta_id);
+    }
+
+    /**
+     * PHP code for tpl:SerieEntryNext block
+     */
+    public static function SerieEntryNext(
+        string $_content_HTML,
+    ): void {
+        if (
+            App::frontend()->context()->posts instanceof \Dotclear\Database\MetaRecord
+            && App::frontend()->context()->meta instanceof \Dotclear\Database\MetaRecord
+        ) {
+            $series_meta_id   = App::frontend()->context()->meta->strField('meta_id');
+            $series_post_id   = App::frontend()->context()->posts->intField('post_id');
+            $series_post_dt   = App::frontend()->context()->posts->strField('post_dt');
+            $series_post_type = App::frontend()->context()->posts->strField('post_type');
+            if ($series_meta_id !== '') {
+                $series_next_params = [
+                    'post_type' => $series_post_type,
+                    'meta_type' => 'serie',
+                    'meta_id'   => $series_meta_id,
+                    'sql'       => "AND (P.post_dt > '" . App::db()->con()->escapeStr($series_post_dt) . "' "
+                        . "OR (P.post_dt = '" . App::db()->con()->escapeStr($series_post_dt) . "' "
+                        . 'AND P.post_id > ' . $series_post_id . '))',
+                    'order' => 'P.post_dt ASC, P.post_id ASC',
+                    'limit' => 1,
+                ];
+                $series_next_rs = App::meta()->getPostsByMeta($series_next_params);
+                if (!$series_next_rs->isEmpty()) {
+                    $series_saved_posts               = App::frontend()->context()->posts;
+                    App::frontend()->context()->posts = $series_next_rs;
+                    while (App::frontend()->context()->posts->fetch()) : ?>
+                        $_content_HTML
+                    <?php endwhile;
+                    App::frontend()->context()->posts = $series_saved_posts;
+                }
+                unset($series_next_rs, $series_next_params, $series_saved_posts);
+            }
+            unset($series_meta_id, $series_post_id, $series_post_dt, $series_post_type);
+        }
+    }
+
+    /**
+     * PHP code for tpl:SerieEntryPrevious block
+     */
+    public static function SerieEntryPrevious(
+        string $_content_HTML,
+    ): void {
+        if (
+            App::frontend()->context()->posts instanceof \Dotclear\Database\MetaRecord
+            && App::frontend()->context()->meta instanceof \Dotclear\Database\MetaRecord
+        ) {
+            $series_meta_id   = App::frontend()->context()->meta->strField('meta_id');
+            $series_post_id   = App::frontend()->context()->posts->intField('post_id');
+            $series_post_dt   = App::frontend()->context()->posts->strField('post_dt');
+            $series_post_type = App::frontend()->context()->posts->strField('post_type');
+            if ($series_meta_id !== '') {
+                $series_prev_params = [
+                    'post_type' => $series_post_type,
+                    'meta_type' => 'serie',
+                    'meta_id'   => $series_meta_id,
+                    'sql'       => "AND (P.post_dt < '" . App::db()->con()->escapeStr($series_post_dt) . "' "
+                        . "OR (P.post_dt = '" . App::db()->con()->escapeStr($series_post_dt) . "' "
+                        . 'AND P.post_id < ' . $series_post_id . '))',
+                    'order' => 'P.post_dt DESC, P.post_id DESC',
+                    'limit' => 1,
+                ];
+                $series_prev_rs = App::meta()->getPostsByMeta($series_prev_params);
+                if (!$series_prev_rs->isEmpty()) {
+                    $series_saved_posts               = App::frontend()->context()->posts;
+                    App::frontend()->context()->posts = $series_prev_rs;
+                    while (App::frontend()->context()->posts->fetch()) : ?>
+                        $_content_HTML
+                    <?php endwhile;
+                    App::frontend()->context()->posts = $series_saved_posts;
+                }
+                unset($series_prev_rs, $series_prev_params, $series_saved_posts);
+            }
+            unset($series_meta_id, $series_post_id, $series_post_dt, $series_post_type);
+        }
     }
 }

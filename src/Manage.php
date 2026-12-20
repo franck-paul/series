@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -149,21 +150,20 @@ class Manage
                                     ->rows($lines[0])),
                         ]),
                     $lines[1] !== [] ?
-                    (new Div())
+                        (new Div())
                         ->class('col')
                         ->items([
                             (new Table())
                                 ->class('series')
                                 ->tbody((new Tbody())
                                     ->rows($lines[1])),
-                        ]) :
-                    (new None()),
+                        ]) : (new None()),
                 ])
-            ->render();
+                ->render();
         } else {
             echo (new Note())
                 ->text(__('No series on this blog.'))
-            ->render();
+                ->render();
         }
 
         App::backend()->page()->closeModule();

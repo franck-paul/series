@@ -11,6 +11,7 @@
  * @copyright Franck Paul contact@open-time.net
  * @copyright GPL-2.0 https://www.gnu.org/licenses/gpl-2.0.html
  */
+
 declare(strict_types=1);
 
 namespace Dotclear\Plugin\series;
@@ -45,6 +46,8 @@ class Frontend
 
             'publicBreadcrumb' => FrontendBehaviors::publicBreadcrumb(...),
 
+            'publicEntryAfterContent' => FrontendBehaviors::publicEntryAfterContent(...),
+
             'initWidgets'        => Widgets::initWidgets(...),
             'initDefaultWidgets' => Widgets::initDefaultWidgets(...),
         ]);
@@ -53,6 +56,8 @@ class Frontend
         App::frontend()->template()->addBlock('SeriesHeader', FrontendTemplate::SeriesHeader(...));
         App::frontend()->template()->addBlock('SeriesFooter', FrontendTemplate::SeriesFooter(...));
         App::frontend()->template()->addBlock('EntrySeries', FrontendTemplate::EntrySeries(...));
+        App::frontend()->template()->addBlock('SerieEntryNext', FrontendTemplate::SerieEntryNext(...));
+        App::frontend()->template()->addBlock('SerieEntryPrevious', FrontendTemplate::SerieEntryPrevious(...));
         App::frontend()->template()->addValue('SerieID', FrontendTemplate::SerieID(...));
         App::frontend()->template()->addValue('SerieCount', FrontendTemplate::SerieCount(...));
         App::frontend()->template()->addValue('SeriePercent', FrontendTemplate::SeriePercent(...));
