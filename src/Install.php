@@ -37,6 +37,7 @@ class Install
 
         if (!App::auth()->prefs()->get('interface')->prefExists('serie_list_format', true)) {
             // Migrate old option if possible
+            // @phpstan-ignore method.deprecated (waiting for removal of this method)
             $format = App::auth()->getOption('serie_list_format') ?? 'more';
             App::auth()->prefs()->get('interface')->put(
                 'serie_list_format',
